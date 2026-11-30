@@ -1,0 +1,13 @@
+====================================================================
+PROYECTO WEB: JUAN JESÚS ROBLES FLORES - CATERING & EVENTOS
+Tema: Rosado con Verde | Pedidos WhatsApp: 61520364
+====================================================================
+
+Estructura de archivos ordenados y sincronizados:
+- index.html      -> Estructura principal HTML5 enlazada a CSS y JS.
+- css/styles.css  -> Estilos personalizados con paleta rosada y verde.
+- js/script.js    -> Catálogo de 12 paquetes (< Bs. 200), carrito y WhatsApp.
+
+Cómo usar:
+1. Descomprime la carpeta ZIP.
+2. Abre "index.html" en cualquier navegador web.

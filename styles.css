@@ -1,0 +1,70 @@
+/* ==========================================================================
+   ESTILOS PERSONALIZADOS - JUAN JESÚS ROBLES FLORES (CATERING & EVENTOS)
+   Paleta: Rosado con Verde
+   ========================================================================== */
+
+:root {
+    --primary: #db2777;      /* Rosado vibrante */
+    --primary-dark: #be185d; /* Rosado profundo */
+    --accent: #16a34a;       /* Verde esmeralda / hoja */
+    --bg-rose: #fdf2f8;      /* Fondo rosado suave */
+    --bg-mint: #f0fdf4;      /* Fondo verde suave */
+    --text-dark: #1f2937;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(180deg, #fdf2f8 0%, #f0fdf4 55%, #fdf2f8 100%);
+    color: var(--text-dark);
+}
+
+h1, h2, h3, .font-serif-title {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Animación suave para tarjetas del catálogo */
+.menu-card {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-color: #fbcfe8;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 25px -5px rgba(219, 39, 119, 0.14), 0 8px 10px -6px rgba(22, 163, 74, 0.14);
+}
+
+/* Animación de pulso del botón flotante de WhatsApp */
+@keyframes pulse-green {
+    0% {
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(22, 163, 74, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+    }
+}
+
+.whatsapp-pulse {
+    animation: pulse-green 2s infinite;
+}
+
+/* Scrollbar personalizada en rosado y verde */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #fdf2f8;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #f472b6;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #16a34a;
+}

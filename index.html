@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juan Jesús Robles Flores | Catering & Eventos</title>
+    <!-- Tailwind CSS para diseño moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display para títulos elegantes e Inter para lectura limpia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Hoja de Estilos CSS externa sincronizada -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-emerald-900">
+    <!-- ==================== NAVEGACIÓN SUPERIOR ==================== -->
+    <header class="sticky top-0 z-40 bg-pink-50/95 backdrop-blur-md border-b border-pink-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Personalizado Estilo Chef Anime -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-full bg-emerald-950 border-2 border-pink-400 flex items-center justify-center overflow-hidden shadow-md group-hover:scale-105 transition shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <defs>
+                                <radialGradient id="chefBg" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#451a03"/>
+                                    <stop offset="100%" stop-color="#0c0a09"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="50" cy="50" r="50" fill="url(#chefBg)"/>
+                            <rect x="10" y="10" width="80" height="80" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.8"/>
+                            <circle cx="50" cy="52" r="34" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4"/>
+                            <path d="M18,52 A32,32 0 0,1 82,52" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+                            <path d="M22,72 Q50,92 78,72" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="24" cy="28" r="4" fill="#ef4444"/>
+                            <circle cx="76" cy="28" r="4" fill="#22c55e"/>
+                            <circle cx="20" cy="60" r="3.5" fill="#f97316"/>
+                            <circle cx="80" cy="60" r="3.5" fill="#eab308"/>
+                            <path d="M41,28 L41,16 Q50,11 59,16 L59,28 Z" fill="#ffffff"/>
+                            <rect x="41" y="25" width="18" height="4" fill="#1e293b"/>
+                            <circle cx="50" cy="36" r="7" fill="#fed7aa"/>
+                            <path d="M43,35 Q44,28 50,28 Q56,28 57,35 Q54,32 50,33 Q46,32 43,35 Z" fill="#0f172a"/>
+                            <path d="M44,43 L56,43 L50,50 Z" fill="#dc2626"/>
+                            <path d="M53,48 L66,64 L62,66 L50,50 Z" fill="#dc2626"/>
+                            <path d="M40,44 L60,44 L63,82 L37,82 Z" fill="#ffffff"/>
+                            <path d="M40,44 L44,44 L44,62 L40,62 Z" fill="#1e3a8a"/>
+                            <path d="M56,44 L60,44 L60,62 L56,62 Z" fill="#1e3a8a"/>
+                            <ellipse cx="30" cy="60" rx="9" ry="3" fill="#334155"/>
+                            <line x1="38" y1="60" x2="48" y2="57" stroke="#475569" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif-title text-lg sm:text-xl font-bold text-pink-950 tracking-tight block leading-none">Juan Jesús Robles Flores</span>
+                        <p class="text-[11px] text-emerald-700 font-semibold tracking-wider uppercase mt-1">Catering & Eventos Gastronómicos</p>
+                    </div>
+                </a>
+                <!-- Enlaces de navegación (Escritorio) -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-pink-950/80">
+                    <a href="#inicio" class="hover:text-pink-600 transition">Inicio</a>
+                    <a href="#catalogo" class="hover:text-emerald-700 transition">Menú y Paquetes</a>
+                    <a href="#como-funciona" class="hover:text-pink-600 transition">¿Cómo Pedir?</a>
+                    <a href="#contacto" class="hover:text-emerald-700 transition">Contacto</a>
+                </nav>
+                <!-- Botón Carrito / Cotización -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()" class="relative inline-flex items-center gap-2.5 bg-emerald-700 hover:bg-pink-600 text-white px-4 py-2.5 rounded-full text-sm font-semibold transition shadow-md cursor-pointer">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        <span class="hidden sm:inline">Mi Pedido</span>
+                        <span id="cart-badge" class="bg-pink-200 text-emerald-950 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== SECCIÓN HERO ==================== -->
+    <section id="inicio" class="relative bg-gradient-to-br from-pink-900 via-rose-950 to-emerald-950 text-white overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x900/831843/bbf7d0?text=Juan+Jesus+Robles+Flores+Catering'"
+                 alt="Mesa de catering elegante" 
+                 class="w-full h-full object-cover opacity-35">
+            <div class="absolute inset-0 bg-gradient-to-r from-pink-950/90 via-rose-950/80 to-emerald-950/75"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-500/25 border border-pink-300/50 text-pink-200 text-xs font-semibold uppercase tracking-wider mb-5">
+                        <i class="fa-solid fa-leaf text-emerald-300"></i> Catering Oficial • Juan Jesús Robles Flores
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">
+                        <span class="text-pink-300">Juan Jesús Robles Flores</span>
+                        <span class="block text-2xl sm:text-3xl lg:text-4xl font-normal text-emerald-100 mt-2">Banquetes y Paquetes para tus Eventos</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-pink-100/90 mb-8 leading-relaxed">
+                        Bodas, cumpleaños, reuniones familiares y eventos corporativos con precios accesibles. Arma tu menú en nuestra web y envía tu pedido directo a nuestro WhatsApp en segundos.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#catalogo" class="bg-pink-600 hover:bg-pink-500 text-white font-semibold px-7 py-4 rounded-xl shadow-lg shadow-pink-600/30 transition flex items-center gap-2">
+                            <span>Explorar Menú</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <button onclick="consultaRapidaWhatsApp()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-7 py-4 rounded-xl shadow-lg transition flex items-center gap-2 cursor-pointer">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Consultar al 61520364</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Emblema Principal Destacado en la Portada -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-3xl bg-emerald-950/90 border-2 border-pink-400/70 p-4 shadow-2xl shadow-pink-500/15 flex flex-col items-center justify-center">
+                        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-lg">
+                            <defs>
+                                <radialGradient id="heroChefBg" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#78350f"/>
+                                    <stop offset="65%" stop-color="#1c1917"/>
+                                    <stop offset="100%" stop-color="#09090b"/>
+                                </radialGradient>
+                            </defs>
+                            <rect x="8" y="8" width="184" height="184" rx="12" fill="url(#heroChefBg)" stroke="#d97706" stroke-width="2"/>
+                            <rect x="14" y="14" width="172" height="172" rx="8" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.6"/>
+                            <circle cx="100" cy="102" r="68" fill="none" stroke="#b45309" stroke-width="8" opacity="0.5"/>
+                            <circle cx="100" cy="102" r="68" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="10 6"/>
+                            <circle cx="52" cy="48" r="8" fill="#dc2626"/>
+                            <circle cx="148" cy="48" r="8" fill="#16a34a"/>
+                            <circle cx="36" cy="95" r="7" fill="#22c55e"/>
+                            <circle cx="164" cy="95" r="7" fill="#f59e0b"/>
+                            <circle cx="48" cy="145" r="8" fill="#ea580c"/>
+                            <circle cx="152" cy="145" r="8" fill="#ef4444"/>
+                            <path d="M35,45 Q15,100 38,155 Q100,185 162,155 Q185,100 165,45" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+                            <path d="M28,135 Q100,192 172,135" fill="none" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+                            <line x1="65" y1="35" x2="78" y2="62" stroke="#cbd5e1" stroke-width="3"/>
+                            <rect x="58" y="25" width="12" height="14" rx="2" transform="rotate(-25 64 32)" fill="#94a3b8"/>
+                            <line x1="135" y1="35" x2="122" y2="62" stroke="#cbd5e1" stroke-width="3"/>
+                            <rect x="130" y="25" width="12" height="14" rx="2" transform="rotate(25 136 32)" fill="#94a3b8"/>
+                            <path d="M84,54 L82,28 Q100,20 118,28 L116,54 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                            <line x1="92" y1="26" x2="92" y2="48" stroke="#e2e8f0" stroke-width="1.5"/>
+                            <line x1="100" y1="24" x2="100" y2="48" stroke="#e2e8f0" stroke-width="1.5"/>
+                            <line x1="108" y1="26" x2="108" y2="48" stroke="#e2e8f0" stroke-width="1.5"/>
+                            <rect x="83" y="49" width="34" height="7" rx="2" fill="#1e293b"/>
+                            <circle cx="100" cy="68" r="13" fill="#fed7aa"/>
+                            <path d="M86,66 Q88,53 100,53 Q112,53 114,66 L110,61 L104,65 L100,60 L95,65 L90,61 Z" fill="#0f172a"/>
+                            <circle cx="95" cy="69" r="1.5" fill="#0f172a"/>
+                            <circle cx="105" cy="69" r="1.5" fill="#0f172a"/>
+                            <path d="M88,82 L112,82 L100,94 Z" fill="#dc2626"/>
+                            <path d="M106,90 Q135,115 162,130 L156,136 Q128,120 102,94 Z" fill="#b91c1c"/>
+                            <path d="M80,84 L120,84 L124,125 L76,125 Z" fill="#ffffff"/>
+                            <path d="M80,84 L88,84 L86,115 L77,115 Z" fill="#1e3a8a"/>
+                            <path d="M112,84 L120,84 L123,115 L114,115 Z" fill="#1e3a8a"/>
+                            <circle cx="96" cy="95" r="1.5" fill="#334155"/>
+                            <circle cx="104" cy="95" r="1.5" fill="#334155"/>
+                            <circle cx="96" cy="105" r="1.5" fill="#334155"/>
+                            <circle cx="104" cy="105" r="1.5" fill="#334155"/>
+                            <path d="M84,118 L116,118 L120,164 L80,164 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                            <path d="M84,164 L96,164 L94,182 L82,182 Z" fill="#0f172a"/>
+                            <path d="M104,164 L116,164 L118,182 L106,182 Z" fill="#0f172a"/>
+                            <ellipse cx="56" cy="116" rx="18" ry="5" fill="#1e293b"/>
+                            <line x1="72" y1="116" x2="92" y2="110" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M52,108 Q48,95 56,85 Q62,75 54,65" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.75"/>
+                        </svg>
+                        <div class="mt-2 text-center">
+                            <span class="text-xs font-bold uppercase tracking-widest text-pink-300">Juan Jesús Robles Flores</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CÓMO FUNCIONA ==================== -->
+    <section id="como-funciona" class="py-14 bg-gradient-to-r from-pink-100/80 via-rose-50/80 to-emerald-100/80 border-y border-pink-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="flex items-start gap-4 p-5 bg-white rounded-2xl shadow-sm border border-pink-200">
+                    <div class="w-12 h-12 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center shrink-0 text-xl font-bold">1</div>
+                    <div>
+                        <h3 class="font-bold text-lg text-pink-950 mb-1">Elige tus Paquetes</h3>
+                        <p class="text-sm text-stone-600">Selecciona entre buffets completos, bocaditos gourmet, parrilladas o mesas dulces según tus invitados.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-5 bg-white rounded-2xl shadow-sm border border-emerald-200">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 text-xl font-bold">2</div>
+                    <div>
+                        <h3 class="font-bold text-lg text-emerald-950 mb-1">Completa los Datos</h3>
+                        <p class="text-sm text-stone-600">Abre "Mi Pedido", indica la fecha de tu evento, dirección y cantidad aproximada de personas.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-5 bg-white rounded-2xl shadow-sm border border-pink-200">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-pink-950 mb-1">Envía por WhatsApp</h3>
+                        <p class="text-sm text-stone-600">Con un clic se genera el detalle completo listo para enviarse al <strong>61520364</strong> y confirmar tu reserva.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CATÁLOGO DE PLATILLOS Y PAQUETES ==================== -->
+    <section id="catalogo" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-pink-600 font-semibold text-sm uppercase tracking-wider">Nuestra Carta para Eventos</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-emerald-950 mt-2 mb-4">Menús y Paquetes Gastronómicos</h2>
+            <p class="text-stone-700">Selecciona los paquetes que deseas cotizar o pedir. Puedes combinar diferentes opciones para armar el evento perfecto.</p>
+        </div>
+        <!-- Filtros por Categoría -->
+        <div id="category-filters" class="flex flex-wrap justify-center gap-2.5 mb-12">
+            <button onclick="filterMenu('todos')" data-cat="todos" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-pink-600 text-white shadow-sm transition cursor-pointer">
+                Todos
+            </button>
+            <button onclick="filterMenu('buffet')" data-cat="buffet" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-emerald-900 border border-emerald-200 hover:border-pink-400 transition cursor-pointer">
+                Platos Fuertes / Buffet
+            </button>
+            <button onclick="filterMenu('bocaditos')" data-cat="bocaditos" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-pink-900 border border-pink-200 hover:border-emerald-500 transition cursor-pointer">
+                Bocaditos & Coctel
+            </button>
+            <button onclick="filterMenu('parrilla')" data-cat="parrilla" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-emerald-900 border border-emerald-200 hover:border-pink-400 transition cursor-pointer">
+                Parrilladas
+            </button>
+            <button onclick="filterMenu('postres')" data-cat="postres" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-pink-900 border border-pink-200 hover:border-emerald-500 transition cursor-pointer">
+                Postres y Bebidas
+            </button>
+        </div>
+        <!-- Cuadrícula de Productos (Se llena dinámicamente con JavaScript) -->
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Tarjetas generadas por JS -->
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER / CONTACTO ==================== -->
+    <footer id="contacto" class="bg-gradient-to-br from-pink-950 via-rose-950 to-emerald-950 text-pink-100 pt-16 pb-10 border-t-4 border-emerald-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-pink-800/60">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-900 border border-pink-400 flex items-center justify-center text-pink-300">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <span class="font-serif-title text-xl font-bold text-white">Juan Jesús Robles Flores</span>
+                    </div>
+                    <p class="text-sm text-pink-200/80 leading-relaxed">
+                        Servicio profesional de catering, banquetes y organización gastronómica para todo tipo de celebraciones sociales y empresariales.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-emerald-300 font-bold text-lg mb-4">Atención Directa</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-user-tie text-pink-300 text-lg"></i>
+                            <span>Administrador: <strong class="text-white">Juan Jesús Robles Flores</strong></span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+                            <span>Pedidos WhatsApp: <strong class="text-white">61520364</strong></span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-regular fa-clock text-pink-300"></i>
+                            <span>Lunes a Domingo: 08:00 - 22:00</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-truck-fast text-emerald-400"></i>
+                            <span>Entrega puntual y montaje en el lugar del evento</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-emerald-300 font-bold text-lg mb-4">¿Necesitas un menú a medida?</h4>
+                    <p class="text-sm text-pink-200/80 mb-4">Escríbenos directamente y armamos una propuesta según tu presupuesto.</p>
+                    <button onclick="consultaRapidaWhatsApp()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-3 rounded-xl transition cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Chatear al 61520364</span>
+                    </button>
+                </div>
+            </div>
+            <div class="pt-8 text-center text-xs text-pink-200/60">
+                &copy; 2026 Juan Jesús Robles Flores - Catering & Eventos. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PANEL LATERAL DEL CARRITO / PEDIDO WHATSAPP ==================== -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-pink-950/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-pink-50 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-pink-200">
+        <!-- Encabezado del Carrito -->
+        <div class="p-5 bg-gradient-to-r from-pink-800 to-emerald-900 text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-clipboard-list text-pink-200 text-xl"></i>
+                <div>
+                    <h3 class="font-bold text-lg">Resumen de tu Evento</h3>
+                    <p class="text-xs text-emerald-200">Admin: Juan Jesús Robles Flores &bull; 61520364</p>
+                </div>
+            </div>
+            <button onclick="toggleCart()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <!-- Contenido desplazable: Lista de items + Formulario -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-3">Platillos / Paquetes Seleccionados</h4>
+                <div id="cart-items-container" class="space-y-3">
+                    <!-- Se llena dinámicamente con JS -->
+                </div>
+            </div>
+            <!-- Formulario de Datos del Evento -->
+            <div id="event-form-section" class="border-t border-pink-200 pt-5 space-y-4">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-pink-800">Datos para la Entrega / Evento</h4>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Tu Nombre Completo *</label>
+                    <input type="text" id="client-name" placeholder="Ej. María Fernanda López" 
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-emerald-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Fecha del Evento *</label>
+                        <input type="date" id="event-date" 
+                               class="w-full px-3 py-2.5 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Hora Estimada</label>
+                        <input type="time" id="event-time" value="13:00"
+                               class="w-full px-3 py-2.5 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Dirección o Salón del Evento *</label>
+                    <input type="text" id="event-address" placeholder="Ej. Av. Banzer 4to Anillo, Salón Los Tajibos" 
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Tipo de Evento / Notas Extra</label>
+                    <textarea id="event-notes" rows="2" placeholder="Ej. Cumpleaños de 50 personas, incluir platos descartables..." 
+                              class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-emerald-500"></textarea>
+                </div>
+            </div>
+        </div>
+        <!-- Pie del Carrito con Total y Botón de WhatsApp -->
+        <div class="p-5 bg-emerald-50 border-t border-emerald-200 space-y-3">
+            <div class="flex justify-between items-center text-sm text-emerald-900">
+                <span>Paquetes seleccionados:</span>
+                <span id="cart-total-items" class="font-semibold">0</span>
+            </div>
+            <div class="flex justify-between items-center text-lg font-bold text-pink-950">
+                <span>Total Estimado:</span>
+                <span id="cart-total-price" class="text-pink-600">Bs. 0</span>
+            </div>
+            <p id="form-error-msg" class="text-xs text-red-600 font-medium hidden">
+                <i class="fa-solid fa-circle-exclamation"></i> Por favor completa tu nombre, fecha, dirección y agrega al menos un paquete.
+            </p>
+            <button onclick="enviarPedidoWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2.5 cursor-pointer">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <span>Enviar Pedido por WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== NOTIFICACIÓN FLOTANTE (TOAST) ==================== -->
+    <div id="toast" class="fixed bottom-24 right-6 z-40 bg-emerald-950 border border-pink-400 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2.5 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-pink-300"></i>
+        <span id="toast-message">Agregado al pedido</span>
+    </div>
+
+    <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP ==================== -->
+    <button onclick="consultaRapidaWhatsApp()" aria-label="Contactar por WhatsApp"
+            class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-emerald-600 hover:bg-pink-600 text-white rounded-full shadow-2xl flex items-center justify-center text-3xl whatsapp-pulse transition cursor-pointer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </button>
+
+    <!-- Script JavaScript externo sincronizado -->
+    <script src="script.js"></script>
+</body>
+</html>
